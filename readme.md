@@ -6,15 +6,19 @@
 - `api/all.json` - данные героев (superhero API)
 
 
+
 #### Скопировать проект
 ```
-git clone https://github.com/akabab/superhero-api.git
+git clone https://github.com/mariya-erofeeva/superhero-api.git
 cd superhero-api
 ```
 
-#### Загрузка pytest
+#### Установка
 ```
-pip instal pytest
+pip install -r requirements.txt
 ```
 
 #### Запуск тестов
+```
+python3 -m pytest tests.py -v  
+```

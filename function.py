@@ -9,7 +9,7 @@ def to_cm(value: str) -> float | None:
     number, unit = float(match.group(1)), match.group(2)
     return number * 100 if unit == 'meters' else number
 
-def find_tallest(gender: str, has_work: bool) -> float | None :
+def find_tallest(gender: str, has_work: bool) -> dict | None :
     base_dir = os.path.dirname(os.path.abspath(__file__))
     json_file_path = os.path.join(base_dir, 'api', 'all.json')
 
@@ -17,6 +17,7 @@ def find_tallest(gender: str, has_work: bool) -> float | None :
         heroes = json.load(f)
 
     max_height = None
+    tallest_hero = None
 
     for hero in heroes:
         hero_gender = hero['appearance']['gender']
@@ -28,6 +29,7 @@ def find_tallest(gender: str, has_work: bool) -> float | None :
 
             if hero_height is not None and (max_height is None or hero_height > max_height):
                 max_height = hero_height
+                tallest_hero = hero
 
-    return max_height
+    return tallest_hero
 

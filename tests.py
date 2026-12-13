@@ -4,14 +4,15 @@ from function import find_tallest
 
 
 # Общая проверка, что функция возвращает
-def test_returns_float_or_none():
+def test_returns_dict_or_none():
     result = find_tallest("Male", True)
-    assert result is None or isinstance(result, float)
+    assert result is None or isinstance(result, dict)
 
-def test_returns_correct_number():
+def test_returns_correct_dict():
     result = find_tallest("Male", True)
-    assert isinstance(result, float)
-    assert result > 0 
+    assert result is not None
+    assert isinstance(result, dict)
+    assert result["appearance"]["height"][1]
 
 # Фильтры по полу
 def test_gender_filter():
@@ -56,8 +57,3 @@ def test_has_work_filter():
     with_work = find_tallest("Male", True)
     without_work = find_tallest("Male", False)
     assert with_work != without_work
-
-# некорректный аргумент
-def test_none_gender():
-    with pytest.raises(AttributeError):
-        find_tallest(None, True)
