@@ -15,10 +15,10 @@ cd superhero-api
 
 #### Установка
 ```
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
 
 #### Запуск тестов
 ```
-python3 -m pytest tests.py -v  
+python3 -m pytest tests.py -v
 ```
